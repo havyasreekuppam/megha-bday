@@ -1,0 +1,170 @@
+.celebration-screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: block;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden auto;
+  isolation: isolate;
+  background: #000;
+  color: #f5f1e8;
+}
+
+.celebration-stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.celebration-screen .alloy-cursor { z-index: 13; }
+.celebration-smoke-filter { position:fixed; width:0; height:0; overflow:hidden; }
+.celebration-smoke { position:fixed; z-index:0; left:-15vw; bottom:-2vh; width:130vw; height:25vh; overflow:hidden; opacity:0; pointer-events:none; transition:opacity 2s ease; mask-image:linear-gradient(to top,#000 0%,#0008 30%,transparent 100%); }
+.celebration-smoke.smoke-visible { opacity:.56; }
+.celebration-smoke i { position:absolute; inset:0; display:block; width:130%; height:100%; background:#d1d5d7; opacity:.25; filter:url(#birthday-smoke-noise); mix-blend-mode:screen; animation:celebration-smoke-drift 38s ease-in-out infinite alternate; }
+.celebration-smoke i:nth-child(2) { top:20%; opacity:.16; animation-duration:51s; animation-direction:alternate-reverse; }
+@keyframes celebration-smoke-drift { from{transform:translateX(-8%)} to{transform:translateX(7%)} }
+.celebration-particles { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; transition:opacity 2s ease; }
+.celebration-particles-back { z-index:1; opacity:.78; }
+.celebration-particles-front { z-index:8; opacity:.9; }
+.celebration-screen[data-celebrating="true"]:not([data-settled="true"]) .celebration-particles { opacity:.28; }
+.birthday-gold-dust { position:absolute; z-index:2; inset:0; pointer-events:none; opacity:0; transition:opacity 1.6s ease; }
+.birthday-gold-dust.gold-dust-visible { opacity:.78; }
+
+.birthday-decorations {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.garland-entry {
+  position: absolute;
+  width: 70vw;
+  height: clamp(145px, 23vh, 230px);
+  opacity: 0;
+}
+.garland-left { left:0; transform:translateX(-106%); }
+.garland-right { right:0; transform:translateX(106%); }
+.garland-art {
+  display:block;
+  width: 100%;
+  height: 100%;
+  overflow:visible;
+}
+.birthday-decorations-visible .garland-entry {
+  opacity:1;
+  animation:garland-enter 1s cubic-bezier(.2,.68,.22,1) var(--garland-delay) both, garland-sway 6s ease-in-out calc(1.2s + var(--garland-delay)) infinite alternate;
+}
+@keyframes garland-enter { to { transform:translateX(0); } }
+@keyframes garland-sway {
+  from { margin-top:0; }
+  to { margin-top:3px; }
+}
+.bulb-warm-halo { opacity:0; transition:opacity .8s ease var(--bulb-delay); }
+.bulb-glass { fill:#50432d; fill-opacity:.9; stroke:#e4c77e; stroke-width:.9; transition:fill .8s ease var(--bulb-delay); }
+.bulb-photo-on .bulb-warm-halo { opacity:.55; }
+.bulb-photo-on .bulb-glass { fill:#fff1c0; }
+
+.birthday-copy {
+  position: absolute;
+  z-index: 5;
+  top: 49%;
+  left: 50%;
+  display: flex;
+  width: min(88vw, 700px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.birthday-copy-heading,
+.birthday-copy-name,
+.birthday-copy-wish { opacity: 0; transform: translateY(13px); animation-fill-mode: both; }
+.birthday-copy-heading {
+  margin: 0 0 5px;
+  color: #f5f1e8;
+  font: 400 clamp(27px, 3.2vw, 39px)/1.18 var(--serif);
+  letter-spacing: 0;
+}
+.birthday-copy-name {
+  margin: 0;
+  color: #dfc17c;
+  font: 400 clamp(68px, 10vw, 112px)/1.05 var(--serif);
+  letter-spacing: -.025em;
+}
+.birthday-copy-wish {
+  margin: 15px 0 0;
+  color: #eee9df;
+  font: 400 clamp(16px, 1.7vw, 19px)/1.55 var(--serif);
+}
+.birthday-copy-heading { animation: birthday-line-reveal .78s cubic-bezier(.2,.7,.25,1) both; }
+.birthday-copy-name { animation: birthday-line-reveal .82s cubic-bezier(.2,.7,.25,1) both; }
+.birthday-copy-wish { animation: birthday-line-reveal .82s cubic-bezier(.2,.7,.25,1) both; }
+@keyframes birthday-line-reveal {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.birthday-balloons {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.birthday-balloons.balloons-back { z-index:2; }
+.birthday-balloons.balloons-front { z-index:6; }
+.photo-balloon {
+  position: absolute;
+  top:0;
+  width: var(--balloon-width);
+  transform:rotate(var(--balloon-angle));
+  transform-origin:50% 88%;
+  filter:drop-shadow(0 7px 8px rgba(0,0,0,.65));
+}
+.balloon-photo {
+  display: block;
+  width: 100%;
+  height:auto;
+  max-width:none;
+  object-fit:contain;
+}
+.photo-balloon.cluster-balloon { top:var(--cluster-top, 0); }
+.rising-balloon { top:auto!important; animation:balloon-rise var(--rise-duration) linear var(--rise-delay) both; }
+@keyframes balloon-rise {
+  from { transform:translate3d(0,0,0) rotate(var(--balloon-angle)); }
+  to { transform:translate3d(var(--balloon-drift),calc(-100svh - var(--balloon-height) - 30px),0) rotate(calc(var(--balloon-angle) + var(--balloon-turn))); }
+}
+
+.birthday-confetti {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.birthday-confetti-front { z-index:7; }
+
+@media (max-width: 760px) {
+  .garland-entry { width:82vw; height:clamp(142px,21vh,180px); }
+  .garland-art { overflow:visible; }
+  .birthday-copy { top: 51%; width: 94vw; }
+  .birthday-copy-heading { margin-bottom: 7px; font-size: clamp(26px, 7vw, 34px); }
+  .birthday-copy-name { font-size: clamp(64px, 17vw, 82px); }
+  .birthday-copy-wish { margin-top: 12px; font-size: 17px; }
+  .birthday-balloons { inset: 0 -2vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-decorations-visible .garland-entry,
+  .birthday-balloons .rising-balloon { animation-duration:28s!important; }
+  .birthday-decorations-visible .garland-entry { transform:none!important; }
+  .bulb-warm-halo,.bulb-glass { transition-duration:.01ms; }
+  .birthday-copy-heading,
+  .birthday-copy-name,
+  .birthday-copy-wish { animation-duration: .01ms; }
+}
