@@ -160,3 +160,12 @@
   inset: 11% 23%;
   border-inline: 3px solid #f5f0e8;
 }
+
+@media (max-width: 760px) {
+  .birthday-magazine { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .printed-book[data-mobile="true"] {
+    --page-width: min(100vw - 34px, 460px, max(100px, 100svh - 216px) * var(--cover-ratio));
+  }
+  .printed-controls { max-width: 100%; }
+  .printed-controls button { min-height: 44px; }
+}

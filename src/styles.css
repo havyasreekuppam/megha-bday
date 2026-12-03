@@ -25,6 +25,24 @@ body.alloy-cursor-enabled, body.alloy-cursor-enabled button, body.alloy-cursor-e
 
 .eyebrow { margin: 0 0 20px; color: var(--gold); font-size: 9px; letter-spacing: .24em; line-height: 1.6; }
 .eyebrow i { display: inline-block; width: 18px; margin: 0 8px; border-top: 1px solid #796a4c; vertical-align: middle; }
+.background-music-toggle {
+  position: fixed;
+  z-index: 110;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #8b7654;
+  border-radius: 50%;
+  background: #100e0bf2;
+  color: var(--gold-pale);
+}
+body.alloy-cursor-enabled button.background-music-toggle { cursor: pointer; }
+.background-music-toggle:hover { border-color: var(--gold-pale); }
+
 .sound-toggle { position: fixed; z-index: 60; right: 24px; bottom: 24px; display: flex; gap: 9px; align-items: center; padding: 8px; border: 0; background: transparent; color: #dfd4bf; font-size: 8px; letter-spacing: .16em; }
 
 .journey { transition: opacity 1.3s,filter 1.3s; }
@@ -308,11 +326,11 @@ body:has(.birthday-cake-section .knife-area:hover) .alloy-cursor { visibility: h
   .birthday-cake-section { display: flex; min-height: 920px; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 74px 24px; }
   .birthday-cake-section::before { background: linear-gradient(180deg,#080807 0%,#080807df 33%,transparent 73%); }
   .cake-story { position: relative; z-index: 5; }
-  .cake-story h2 { font-size: 59px; }
+  .cake-story h2 { font-size: clamp(40px, 15vw, 59px); }
   .wish-prompt { font-size: 20px; }
-  .cake-display { position: absolute; right: 2%; bottom: 13%; width: 96%; min-height: 390px; }
+  .cake-display { width: 100%; min-height: 0; margin: 56px auto 0; }
   .cake-workspace { width: min(100%, 460px); }
-  .cake-footnote { bottom: 18px; font-size: 6px; letter-spacing: .15em; }
+  .cake-footnote { bottom: 18px; max-width: calc(100% - 112px); text-align: center; font-size: 6px; letter-spacing: .15em; }
   .final-celebration { min-height: 860px; padding: 50px 23px; }
   .final-celebration h2 { font-size: clamp(52px,13vw,67px); }
   .final-message { font-size: 19px; }
